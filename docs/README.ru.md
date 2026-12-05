@@ -1,5 +1,7 @@
 # Каталог ODP-профилей
 
+<p align="center"><img src="https://raw.githubusercontent.com/object-digital-passport/design-kit/a72e506b0c89c1cbc6474db59439c172b122c91d/brand/odp-mark-black.png" width="180" alt="ODP — белый логотип на чёрном фоне"></p>
+
 [Формат каталога](SPECIFICATION.md) · [Обзор ODP](https://github.com/object-digital-passport)
 
 🇷🇺 Русский · 🇬🇧 [English](../README.md)
