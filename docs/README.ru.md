@@ -1,5 +1,7 @@
 # Каталог ODP-профилей
 
+[Формат каталога](SPECIFICATION.md) · [Обзор ODP](https://github.com/object-digital-passport)
+
 🇷🇺 Русский · 🇬🇧 [English](../README.md)
 
 > **Нормативный источник — английский `README.md` и `SPECIFICATION.md`.** Перевод сделан для
