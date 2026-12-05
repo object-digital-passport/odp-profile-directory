@@ -1,5 +1,7 @@
 # ODP Profile Directory
 
+<p align="center"><img src="https://raw.githubusercontent.com/object-digital-passport/design-kit/a72e506b0c89c1cbc6474db59439c172b122c91d/brand/odp-mark-black.png" width="180" alt="ODP — original white mark on black"></p>
+
 [Directory format](docs/SPECIFICATION.md) · [Run your own](#this-is-an-example-run-your-own) · [ODP overview](https://github.com/object-digital-passport)
 
 🇬🇧 English · 🇷🇺 [Русский](docs/README.ru.md)
