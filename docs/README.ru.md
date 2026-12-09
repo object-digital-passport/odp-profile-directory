@@ -4,7 +4,7 @@
 
 [Формат каталога](SPECIFICATION.md) · [Обзор ODP](https://github.com/object-digital-passport)
 
-🇷🇺 Русский · 🇬🇧 [English](../README.md)
+[🇬🇧 English](../README.md) · **🇷🇺 Русский**
 
 > **Нормативный источник — английский `README.md` и `SPECIFICATION.md`.** Перевод сделан для
 > удобства и может содержать ошибки; считайте его информационным.

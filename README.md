@@ -4,7 +4,7 @@
 
 [Directory format](docs/SPECIFICATION.md) · [Run your own](#this-is-an-example-run-your-own) · [ODP overview](https://github.com/object-digital-passport)
 
-🇬🇧 English · 🇷🇺 [Русский](docs/README.ru.md)
+**🇬🇧 English** · [🇷🇺 Русский](docs/README.ru.md)
 
 **A CSV format for listing Object Digital Passport profile IDs whose owners published them on
 their own website — and an example file you can copy.**
