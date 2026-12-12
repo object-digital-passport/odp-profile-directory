@@ -5,7 +5,7 @@
   "network": "polygon-mainnet",
   "registryAddress": "0x3281492981dcd492cc2f7c17398134e1d3b5ca1f",
   "source": "odp-directory-v0.7.csv",
-  "generatedAt": "2026-12-11T19:22:02Z",
+  "generatedAt": "2026-12-12T17:59:27Z",
   "rowCount": 1,
   "curation": "Rows are selected by the maintainer of this repository. Absence means nothing; presence is not a guarantee.",
   "entries": [
@@ -18,7 +18,7 @@
       "evidenceHost": "inthere.ge",
       "checkMethod": "auto",
       "status": "active",
-      "lastCheckedAt": "2026-12-11T19:22:02Z",
+      "lastCheckedAt": "2026-12-12T17:59:27Z",
       "lastVerifiedAt": "",
       "archiveUrl": "",
       "addedAt": "2026-11-07"
