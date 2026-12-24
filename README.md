@@ -9,13 +9,7 @@
 **A CSV format for listing Object Digital Passport profile IDs whose owners published them on
 their own website — and an example file you can copy.**
 
-If you are building an app on [ODP](https://github.com/object-digital-passport/specifications),
-the protocol gives you a profile ID like `B-029-384-751-224` and nothing else. Names are
-deliberately not on-chain: anyone could register as "Adidas" otherwise. So an app that wants to
-show *who* issued a passport has to solve the same problem every time — find where that
-organization published the ID, and check it is still there.
-
-This repository is that work, done once, in a file you can read.
+The approved v0.7 core binds a profile ID to a wallet, a self-selected type and a registration time. Independent directory operators may supply names and evidence; the core does not establish real-world identity.
 
 ---
 
@@ -32,8 +26,7 @@ This repository is that work, done once, in a file you can read.
 ## The example data is synthetic
 
 Every row in `odp-directory-v0.6.csv` uses reserved documentation domains (`example.com`,
-`example.org`, `example.net`, RFC 2606) and invented profile IDs. **No real organization is
-listed, and none has been contacted.** The rows exist to show what each column and each status
+`example.org`, `example.net`, RFC 2606) and invented profile IDs. **These v0.6 example rows are synthetic.** The separate v0.7 listing is described below. The rows exist to show what each column and each status
 looks like — including the failure states. Running `npm run recheck` against them will report
 everything as unreachable, which is correct: those domains serve nothing.
 
@@ -50,12 +43,11 @@ Fork it, delete every row, and you have a working directory for your project:
    `csvFile` named for that generation).
 2. Add your own rows, with your own admission rules. Stricter than this one, looser, or an
    entirely closed list of partners you already have contracts with — your call.
-3. Let the workflow re-read the endpoints daily and publish `directory.json`.
-4. Read that JSON from your app.
+3. Let the workflow re-read endpoints and publish the generation-specific JSON.
+4. Select the JSON by its chain and registry, never by profile ID alone.
 
 Your directory answers only to you, and your users trust it exactly as much as they trust you.
-That is the point: ODP has no central registry, so a directory is somebody's editorial opinion
-about who is worth showing — and it is healthier for there to be many, run by parties whose
+ODP has a public registry per approved generation, but no central real-world identity authority. A directory is an operator's editorial selection — and it is healthier for there to be many, run by parties whose
 reputations differ, than one that quietly becomes the authority.
 
 The only thing that is not yours to redefine is what a directory may **claim**. The status
@@ -65,18 +57,20 @@ silence in the other. Keep those, change everything else.
 
 ## ODP 0.7 directory (initial candidate)
 
-`odp-directory-v0.7.csv` and `directory-v0.7.json` are a separate Polygon registry generation. The inthere entry is **active** because its domain serves the matching profile ID and registry generation. This is not a verification of identity or object authenticity; the domain declaration in the on-chain profile must be checked separately. Never interpret absence or unavailability as wrongdoing.
+`odp-directory-v0.7.csv` and `directory-v0.7.json` describe the approved v0.7 Polygon registry. The inthere listing has matching domain evidence for ID, chain and registry; this is not a real-world identity or authenticity check. Compare the evidence host with the domain declared in the registry separately.
 
-After publishing the matching `/.well-known/odp.json`, verify the evidence and run `node tools/recheck.mjs --v0.7`, `node tools/validate.mjs --v0.7` and `node tools/build.mjs --v0.7`. Publishing a directory row does not set a domain in the on-chain profile directory. Existing 0.6 examples stay separate.
+Implementation limit: the current rechecker matches profile ID, chain and registry, but does not yet compare a supplied `wallet` with `getCreator(profileId).wallet`. For v0.7, independently confirm that equality when a wallet is supplied before treating the evidence as conforming. Do not equate an `active` row with verified real-world identity.
 
-The scheduled recheck updates the real 0.7 entries daily; the synthetic 0.6 examples are excluded from scheduled runs. Consumers should compare the evidence host with the domain declared by the profile in its registry before displaying a name as belonging to that profile. The Apple app conservatively hides directory names when the evidence host cannot be matched to a declared domain, including social evidence and profiles without a supported domain field.
+Select the v0.7 file only for that generation. The scheduled recheck excludes synthetic v0.6 examples. To validate and build locally: `node tools/validate.mjs --v0.7` and `node tools/build.mjs --v0.7`.
 
 ## Files
 
 | File | What it is |
 |:--|:--|
 | `odp-directory-v0.6.csv` | The directory. One row per profile ID. Hand-editable. |
-| `directory.json` | The same data as JSON, built by CI. **Read this one from an app.** |
+| `directory.json` | Synthetic v0.6 examples only. |
+| `directory-v0.7.json` | v0.7 listings; select by chain and registry. |
+| `odp-directory-v0.7.csv` | Editable v0.7 listings. |
 | `tools/config.json` | Which registry the file describes: chain, address, spec line, thresholds. |
 | `docs/SPECIFICATION.md` | The format, normatively. Excerpted from the ODP specification. |
 | `tools/` | The re-checking bot and its bookkeeping. |
@@ -108,6 +102,12 @@ and the wallet (read `getCreator` from the contract).
 
 ## What an application must do with `status`
 
+For v0.7, display an organization name only from an `active` row and identify the directory operator. Otherwise show the full profile ID and self-declared type. Manual-check dates may be shown as evidence history, not identity. `unreachable` and absence carry no accusation. `removed` describes a previously observed publication no longer present, not proof of fraud. `withdrawn` rows remain history.
+
+[SPEC §22.10 (normative)](https://github.com/object-digital-passport/specifications/blob/main/SPEC.md#2210-institution-identity-and-independent-directories-a6)
+
+**Historical v0.6 display rules — for that generation only.**
+
 | `status` | Show |
 |:--|:--|
 | `active` | The organization's identity may be displayed. |
@@ -115,14 +115,6 @@ and the wallet (read `getCreator` from the contract).
 | `unverifiable` | The name, together with the date a human last checked it. |
 | `removed` | A prominent warning on the entry. |
 | `withdrawn` | Nothing. The row is kept for history only. |
-
-`unreachable` and `removed` are not the same thing and must never be collapsed. A site that
-fails to load says nothing — servers go down. An ID **deliberately deleted** from a page that
-still loads is an act. Treating the first as the second means publicly accusing honest
-organizations of forgery over a weekend of downtime.
-
-A warning is **never** raised for a row the bot could not read in the first place. Absence of a
-finding is not a finding.
 
 ## How the automatic check works
 
@@ -147,8 +139,7 @@ from every non-browser checker, and a page anyone can post to — a forum, a com
 puts an attacker's text on an official domain. A static file at a reserved path (RFC 8615) is
 readable without a browser and writable only by whoever controls the server.
 
-Organizations (`B`, `M`, `P`) **must** serve it; individuals (`C`) should where they have a
-domain. Where there is no endpoint — a social profile, a client-rendered site — the row lives in
+For v0.7, the endpoint is advisory; its absence does not invalidate registration. Where there is no endpoint — a social profile, a client-rendered site — the row lives in
 manual mode with a snapshot, and goes stale after 183 days.
 
 ## Getting listed

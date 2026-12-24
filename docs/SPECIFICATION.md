@@ -85,6 +85,12 @@ are likewise read from the registry (`getCreator`), not stored here.
 
 ## 5. Status semantics
 
+For v0.7, display an organization name only from an `active` row and identify the directory operator. Otherwise show the full profile ID and self-declared type. Manual-check dates may be shown as evidence history, not identity. `unreachable` and absence carry no accusation. `removed` describes a previously observed publication no longer present, not proof of fraud. `withdrawn` rows remain history.
+
+[Normative source: SPEC §22.10](https://github.com/object-digital-passport/specifications/blob/main/SPEC.md#2210-institution-identity-and-independent-directories-a6).
+
+**Historical v0.6 display rules — for that generation only.**
+
 | Status | Meaning | A consuming application **MUST** |
 |:--|:--|:--|
 | `active` | Evidence checked and present | May display the organization's identity |
@@ -105,6 +111,7 @@ finding is not a finding.
 - Machine re-checks read `https://<evidenceHost>/.well-known/odp.json` (`SPEC.md` §3) — never
   the human page. A profile counts as listed only when the entry's `profileId` matches **and**
   its effective `chainId` and `registry` match the file's registry.
+- For v0.7, when `wallet` is present it **MUST** be a full address equal to `getCreator(profileId).wallet` (case-insensitive). Without reliable registry evidence the result is unconfirmed; RPC failure is not evidence of removal.
 - A non-JSON 200 response (a single-page app answering every path) is **UNREADABLE**, not
   `removed`.
 - `unreachable` **SHOULD** be set only after several consecutive failures — three in this
